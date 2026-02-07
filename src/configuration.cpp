@@ -4,11 +4,13 @@
 #include <iostream>
 
 StatusAnswer::StatusAnswer(uint32_t maxOnline, uint32_t online,
-                         std::vector<std::string> sample,
-                         std::string desc, std::string fav, std::string ver)
+                        std::vector<std::string> sample,
+                        std::string desc, std::string fav, std::string ver,
+                        std::string disconnectMessage)
     : maxOnline_(maxOnline), online_(online),
       sample_(std::move(sample)), description_(std::move(desc)),
-      favicon_(std::move(fav)), version_(std::move(ver)) {}
+      favicon_(std::move(fav)), version_(std::move(ver)),
+      disconnectMessage_(disconnectMessage) {}
 
 Configuration::Configuration(const std::string& filepath) {
     if (!loadFromFile(filepath)) {
@@ -46,7 +48,8 @@ bool Configuration::loadFromFile(const std::string& filepath) {
                     def.value("sample", std::vector<std::string>{}),
                     def.value("description", "Minecraft Server"),
                     def.value("favicon", ""),
-                    def.value("version", "1.0.0")
+                    def.value("version", "unknown"),
+                    def.value("disconnectMessage", "[\"Server unavaliable\"]")
                 );
             }
 
@@ -62,7 +65,8 @@ bool Configuration::loadFromFile(const std::string& filepath) {
                             answerJson.value("sample", std::vector<std::string>{}),
                             answerJson.value("description", "Minecraft Server"),
                             answerJson.value("favicon", ""),
-                            answerJson.value("version", "1.0.0")
+                            answerJson.value("version", "1.0.0"),
+                            answerJson.value("disconnectMessage", "[\"Server unavaliable\"]")
                         );
 
                         for (const auto& version : mapping["versions"]) {

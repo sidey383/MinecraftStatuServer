@@ -8,7 +8,8 @@
             "sample": ["player1", "player2", "player3"],
             "description": "Default Minecraft Server",
             "favicon": "",
-            "version": "1.21.x"
+            "version": "1.21.x",
+            "disconnectMessage": "[\"So sad!\"]"
         },
         
         "version_mapping": [
@@ -20,7 +21,9 @@
                     "sample": ["Some feature!", "Additiona description", "can be pasted here"],
                     "description": "Wow! 1.21.11 version!",
                     "favicon": "",
-                    "version": "1.21.11"
+                    "version": "1.21.11",
+                    "disconnectMessage": "[\"Wron connection! \",{\"text\":\"You broke server!\",\"color\":\"dark_red\"},\"\\n\",{\"text\":\"‡‡‡‡‡‡\",\"obfuscated\":true}]"
+                        
                 }
             },
             {
@@ -31,7 +34,8 @@
                     "sample": ["old_player"],
                     "description": "Pls, Upgrade to 1.21.11",
                     "favicon": "",
-                    "version": "1.20.11"
+                    "version": "1.20.11",
+                    "disconnectMessage": "[\"Try to use version 1.21.1!\"]"
                 }
             }
         ]

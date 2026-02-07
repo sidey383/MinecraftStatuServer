@@ -254,6 +254,23 @@ awaitable<std::vector<uint8_t>> Connection::readPacketData() {
     co_return data;
 }
 
+awaitable<void> Connection::handle_login(Handshake& handshake) {
+    auto packet_data = co_await readPacketData();
+    std::istringstream stream(
+        std::string(reinterpret_cast<char*>(packet_data.data()),
+        packet_data.size())
+    );
+    int32_t packet_id = ::readVarInt(stream);
+    if (packet_id != 0x00) {
+        LOG_WARNING("Unknown packet ID at login session: " + std::to_string(packet_id));
+        co_return;
+    }
+    std::string username = readString(stream);
+    LOG_WARNING("Login request from " + socket_.remote_endpoint().address().to_string() + " with username " + username);
+    sendStatusResponse(config_->getAnswer(handshake.protocol).disconnectMessage());
+    co_return;
+}
+
 awaitable<void> Connection::handle_status(Handshake& handshake) {
     LOG_DEBUG("Switch to status");
     
@@ -272,7 +289,7 @@ awaitable<void> Connection::handle_status(Handshake& handshake) {
                 handle_ping(stream);
                 co_return;
             default:
-                LOG_WARNING("Unknown packet ID in status: " + std::to_string(packet_id));
+                LOG_WARNING("Unknown packet ID in status session: " + std::to_string(packet_id));
                 co_return;
         }
     }
@@ -304,7 +321,7 @@ awaitable<void> Connection::handle_connection() {
                 co_await handle_status(handshake);
                 break;
             default:
-                LOG_WARNING("Wrong intent: " + std::to_string(handshake.intent));
+                co_await handle_login(handshake);
                 break;
         }
     } catch (const std::exception& e) {

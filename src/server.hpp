@@ -63,6 +63,7 @@ private:
     awaitable<std::vector<uint8_t>> readPacketData();
     
     awaitable<void> handle_status(Handshake& handshake);
+    awaitable<void> handle_login(Handshake& handshake);
     awaitable<void> handle_connection();
 };
 

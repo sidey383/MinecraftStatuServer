@@ -13,7 +13,8 @@ public:
         std::vector<std::string> sample,
         std::string desc,
         std::string fav,
-        std::string ver
+        std::string ver,
+        std::string disconnectMessage
     );
     uint32_t maxOnline() const { return maxOnline_; }
     uint32_t online() const { return online_; }
@@ -21,6 +22,7 @@ public:
     const std::string& description() const { return description_; }
     const std::string& favicon() const { return favicon_; }
     const std::string& version() const { return version_; }
+    const std::string& disconnectMessage() const { return disconnectMessage_; }
 private:
     uint32_t maxOnline_ = 0;
     uint32_t online_ = 0;
@@ -28,6 +30,7 @@ private:
     std::string description_ = "Just a minecraft server!";
     std::string favicon_ = "";
     std::string version_ = "Unknown";
+    std::string disconnectMessage_ = "[\"Server unavaliable\"]";
 };
 
 class Configuration {

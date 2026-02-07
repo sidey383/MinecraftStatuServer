@@ -14,9 +14,6 @@ using asio::use_awaitable;
 using asio::co_spawn;
 using asio::detached;
 
-// typedef asio::detail::socket_option::integer<SOL_SOCKET, SO_RCVTIMEO> rcv_timeout_option;
-// typedef asio::detail::socket_option::integer<SOL_SOCKET, SO_SNDTIMEO> snd_timeout_option;
-
 struct snd_timeout_option {
     int value;
     template<typename Protocol>
@@ -45,11 +42,12 @@ struct rcv_timeout_option {
     size_t size(Protocol const&) const { return sizeof(value); }
 };
 
-Connection::Connection(tcp::socket socket, Configuration* config, std::chrono::steady_clock::duration readTimeout)
+Connection::Connection(tcp::socket socket, Configuration* config, std::chrono::steady_clock::duration readTimeout, int32_t online)
     : socket_(std::move(socket)),
         readTimeout_(readTimeout),
         config_(config),
-        timeout_timer_(socket_.get_executor()) {
+        timeout_timer_(socket_.get_executor()),
+        online_(online) {
 }
 
 Connection::~Connection() {
@@ -169,7 +167,7 @@ void Connection::handle_status_request(std::istream& stream, Handshake& handshak
         "}," <<
         "\"players\":{" <<
             "\"max\":" << answer.maxOnline() << "," <<
-            "\"online\":" << answer.online() << "," <<
+            "\"online\":" << online_ << "," <<
             "\"sample\": [";
     
     auto sample = answer.sample();
@@ -345,9 +343,13 @@ void Server::start_accept() {
     acceptor_.async_accept(
         [this](const asio::error_code& error, tcp::socket socket) {
             if (!error) {
-                std::make_shared<Connection>(std::move(socket), &config_, readTimeout_)->start();
+                std::make_shared<Connection>(std::move(socket), &config_, readTimeout_, online_)->start();
             }
             start_accept();
         }
     );
+}
+
+void Server::updateOnline(int32_t online) {
+    online_ = online;
 }

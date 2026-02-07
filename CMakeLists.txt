@@ -40,6 +40,7 @@ add_executable(${PROJECT_NAME}
     src/logger.cpp
     src/server.cpp
     src/readwrite.cpp
+    src/status.cpp
 )
 
 target_link_libraries(${PROJECT_NAME} ${PLATFORM_LIBS} nlohmann_json::nlohmann_json)

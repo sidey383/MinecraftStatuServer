@@ -21,6 +21,7 @@ private:
     bool timed_out_ = false;
     Configuration* config_;
     std::chrono::steady_clock::duration readTimeout_;
+    int32_t online_ = 0;
     static constexpr size_t BUFFER_SIZE = 4096;
 
     static constexpr size_t MAX_PACKET_SIZE = 32767;
@@ -31,7 +32,7 @@ private:
     void reset_timeout_timer();
     
 public:
-    Connection(tcp::socket socket, Configuration* config, std::chrono::steady_clock::duration readTimeout);
+    Connection(tcp::socket socket, Configuration* config, std::chrono::steady_clock::duration readTimeout, int32_t online);
     ~Connection();
     
     void start();
@@ -75,8 +76,10 @@ private:
     Configuration config_;
     size_t maxPacketSize_;
     std::chrono::steady_clock::duration readTimeout_;
+    volatile int32_t online_ = 0;
     
 public:
     Server(asio::io_context& io_context, asio::thread_pool& pool, unsigned short port, Configuration config, size_t maxPacketSize, std::chrono::steady_clock::duration readTimeout);
     void start_accept();
+    void updateOnline(int32_t online);
 };

@@ -1,0 +1,39 @@
+{
+    "supported_protocols": [767, 768, 769, 770, 771, 772, 773, 774],
+    
+    "status_answers": {
+        "default": {
+            "max_online": 100,
+            "online": 42,
+            "sample": ["player1", "player2", "player3"],
+            "description": "Default Minecraft Server",
+            "favicon": "",
+            "version": "1.21.x"
+        },
+        
+        "version_mapping": [
+            {
+                "versions": [774],
+                "answer": {
+                    "max_online": 50,
+                    "online": 25,
+                    "sample": ["Some feature!", "Additiona description", "can be pasted here"],
+                    "description": "Wow! 1.21.11 version!",
+                    "favicon": "",
+                    "version": "1.21.11"
+                }
+            },
+            {
+                "versions": [767, 768, 769, 770, 771, 772, 773],
+                "answer": {
+                    "max_online": 50,
+                    "online": 25,
+                    "sample": ["old_player"],
+                    "description": "Pls, Upgrade to 1.21.11",
+                    "favicon": "",
+                    "version": "1.20.11"
+                }
+            }
+        ]
+    }
+}
